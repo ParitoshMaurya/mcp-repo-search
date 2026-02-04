@@ -73,42 +73,6 @@ Example path on macOS/Linux: `/Users/you/projects/multi-repo-mcp/mcp-repo-search
 
 ---
 
-## Deploy so everyone can use it
-
-To make this server available to others (your team or the public):
-
-### 1. Publish to npm
-
-1. Create an [npm account](https://www.npmjs.com/signup) if you don’t have one.
-2. Log in in the terminal: `npm login`
-3. From the `mcp-repo-search` directory:
-   ```bash
-   npm run build
-   npm publish
-   ```
-   The published package includes only the `build` folder (see `files` in `package.json`). `prepublishOnly` runs a fresh build before publish.
-
-4. If the package name `mcp-repo-search` is already taken, use a scoped name in `package.json`, e.g. `"name": "@your-username/mcp-repo-search"`. Then publish with `npm publish --access public`.
-
-After that, anyone can use it with **Option A** or **Option B** above and the Cursor config that uses `npx mcp-repo-search` or `mcp-repo-search`.
-
-### 2. Share the repo (optional)
-
-Push the code to GitHub (or similar) and share the link. People can install from npm as above, or clone and use **Option C** and the path-based Cursor config.
-
-### 3. Tell people what to do
-
-Share this one-liner for Cursor:
-
-- Add in **Cursor → Settings → MCP** (or project `.cursor/mcp.json`):
-  ```json
-  "repo-search": {
-    "command": "npx",
-    "args": ["mcp-repo-search"]
-  }
-  ```
-- Restart Cursor. They need Node.js 18+ and Git on their machine.
-
 ## Tools
 
 | Tool | Description |

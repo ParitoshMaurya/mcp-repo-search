@@ -1,12 +1,12 @@
 {
   "name": "mcp-repo-search",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "MCP server that clones a repo to temp dir for search/read context, then cleans up after TTL",
   "type": "module",
   "main": "build/index.js",
   "bin": "./build/index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('fs');const p='build/index.js';fs.writeFileSync(p,'#!/usr/bin/env node\\n'+fs.readFileSync(p,'utf8'))\"",
     "start": "node build/index.js",
     "prepublishOnly": "npm run build"
   },
